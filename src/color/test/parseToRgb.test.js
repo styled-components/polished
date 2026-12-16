@@ -1,6 +1,13 @@
 import parseToRgb from '../parseToRgb'
 
 describe('parseToRgb', () => {
+  it('distinguishes small alpha percentages from unitless alpha values', () => {
+    expect(parseToRgb('rgba(0, 0, 0, 1%)').alpha).toBe(0.01)
+    expect(parseToRgb('hsl(0 0% 0% / 0.5%)').alpha).toBe(0.005)
+    expect(parseToRgb('rgb(0 0 0 / 1)').alpha).toBe(1)
+    expect(parseToRgb('hsla(0, 0%, 0%, 0.5)').alpha).toBe(0.5)
+  })
+
   it('should parse a hex color representation', () => {
     expect(parseToRgb('#Ff43AE')).toEqual({
       blue: 174,
