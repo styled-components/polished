@@ -14,6 +14,7 @@
 .prettierignore
 .prettierrc
 .vscode
+.yarnrc
 babel.config.js
 CODEOWNERS
 
